@@ -1,0 +1,26 @@
+const states = [
+  "Missouri","Colorado","Illinois","Indiana","Tennessee","Wisconsin",
+  "Texas","Oklahoma","Arkansas","Louisiana","Kentucky","Nebraska",
+  "Kansas","Iowa","Florida","Georgia","Mississippi","Alabama"
+];
+
+const map = L.map('map').setView([37.8, -96], 4);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+const coords = {
+  Missouri:[38.5,-92.5], Colorado:[39,-105.5], Illinois:[40,-89],
+  Indiana:[40,-86], Tennessee:[35.8,-86.4], Wisconsin:[44.5,-89.5],
+  Texas:[31,-99], Oklahoma:[35.5,-97.5], Arkansas:[34.7,-92.3],
+  Louisiana:[31,-92], Kentucky:[37.8,-85], Nebraska:[41.5,-99.8],
+  Kansas:[38.5,-98], Iowa:[42,-93], Florida:[27.8,-82],
+  Georgia:[32.7,-83.5], Mississippi:[32.7,-89.7], Alabama:[32.8,-86.8]
+};
+
+states.forEach(s=>{
+  if(coords[s]) L.marker(coords[s]).addTo(map).bindPopup(`<b>${s}</b>`);
+});
+
+L.marker([25,-77]).addTo(map).bindPopup("<b>Bahamas</b>");
